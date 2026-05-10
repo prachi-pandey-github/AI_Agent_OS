@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent OS</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <style>
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Dark futuristic theme */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --accent: #00ffff;
+            --accent-purple: #8a2be2;
+            --text-light: #e0e0e0;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+        /* Animated gradient text */
+        .gradient-text {
+            background: linear-gradient(to right, var(--accent), var(--accent-purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: var(--accent);
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        /* Pulse animation */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-gray-800/50 backdrop-blur-sm border-b border-gray-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold gradient-text">
+                    AI Agent OS
+                </h1>
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded hover:bg-gray-700/50 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                    <button id="user-menu" class="relative">
+                        <div class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center text-sm font-medium">
+                            U
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Chat Interface -->
+            <section class="mb-8">
+                <div class="glass rounded-xl p-6 border border-gray-700/50 mb-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h2 class="text-xl font-semibold gradient-text">Chat Workspace</h2>
+                        <div class="flex space-x-2">
+                            <button id="new-chat" class="px-3 py-1 bg-gray-700/50 hover:bg-gray-600/50 rounded text-sm transition-colors">
+                                New Chat
+                            </button>
+                            <button id="settings" class="px-3 py-1 bg-gray-700/50 hover:bg-gray-600/50 rounded text-sm transition-colors">
+                                Settings
+                            </button>
+                        </div>
+                    </div>
+                    <div id="chat-messages" class="h-[400px] overflow-y-auto mb-4 space-y-4 pb-4">
+                        <!-- Messages will be loaded here via JavaScript -->
+                        <div class="flex justify-start">
+                            <div class="glass rounded-lg p-3 max-w-xs">
+                                <p class="text-sm">Hello! I'm your AI Agent OS assistant. How can I help you today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <textarea id="chat-input" rows="2" class="flex-1 min-h-[80px] p-3 bg-gray-800/50 border border-gray-700/50 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent resize-none text-white placeholder-gray-400" placeholder="Type a message..."></textarea>
+                        <button id="send-message" class="px-4 py-3 bg-gradient-to-r from-accent to-accent-purple hover:from-accent-purple hover:to-accent text-white font-medium rounded-lg transition-all transform hover:scale-105 pulse-animation">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agent Activity Feed -->
+            <section class="mb-8">
+                <div class="glass rounded-xl p-6 border border-gray-700/50">
+                    <div class="flex justify-between items-start mb-4">
+                        <h2 class="text-xl font-semibold gradient-text">Agent Activity Feed</h2>
+                        <button id="refresh-feed" class="px-3 py-1 bg-gray-700/50 hover:bg-gray-600/50 rounded text-sm transition-colors">
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="agent-feed" class="space-y-3">
+                        <!-- Agent activities will be loaded here -->
+                        <div class="glass rounded-lg p-3">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-r from-accent to-accent-purple rounded flex items-center justify-center text-xs font-medium text-white">
+                                    A
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium">Planner Agent started task decomposition</p>
+                                    <p class="text-xs text-gray-400">Just now</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800/50 backdrop-blur-sm border-t border-gray-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm text-gray-500">
+            <p>AI Agent OS &copy; 2026. Built with ❤️ using FastAPI, LangGraph, and TailwindCSS.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Send message functionality
+        const sendMessageBtn = document.getElementById('send-message');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        sendMessageBtn.addEventListener('click', () => {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                const userMessageDiv = document.createElement('div');
+                userMessageDiv.className = 'flex justify-end';
+                userMessageDiv.innerHTML = `
+                    <div class="glass rounded-lg p-3 max-w-xs bg-gradient-to-br from-gray-700 to-gray-800">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(userMessageDiv);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Simulate bot response after a short delay
+                setTimeout(() => {
+                    const botMessageDiv = document.createElement('div');
+                    botMessageDiv.className = 'flex justify-start';
+                    botMessageDiv.innerHTML = `
+                        <div class="glass rounded-lg p-3 max-w-xs">
+                            <p class="text-sm">I received your message: "${message}". This is a simulated response. In the full implementation, this would be processed by our AI agents.</p>
+                        </div>
+                    `;
+                    chatMessages.appendChild(botMessageDiv);
+                    
+                    // Scroll to bottom
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        });
+
+        // Allow sending message with Enter key
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessageBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
